@@ -1,0 +1,36 @@
+name: JS StockPulse 360 Swing Bot
+
+on:
+  schedule:
+    # Monday se Friday har 15 minute mein scan (9:15 AM se 3:30 PM IST tak)
+    - cron: '*/15 3-10 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  scan-stocks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: Install Dependencies
+        run: pip install pandas numpy yfinance requests
+
+      - name: Run StockPulse 360 Pro
+        run: python stock_swing_pro.py
+
+      - name: Save Cooldown State
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add stock_swing_state.json || true
+          git diff --staged --quiet || git commit -m "Update stock swing state"
+          git push || true
