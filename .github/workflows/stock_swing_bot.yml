@@ -3,7 +3,7 @@ name: JS StockPulse 360 Swing Bot
 on:
   schedule:
     # Monday se Friday har 15 minute mein scan (9:15 AM se 3:30 PM IST tak)
-    - cron: '*/15 3-10 * * 1-5'
+    - cron: '*/5 3-10 * * 1-5'
   workflow_dispatch:
 
 permissions:
